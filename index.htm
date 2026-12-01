@@ -1,0 +1,1655 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tituladora y Creadora Metodológica UNASAM</title>
+<!-- Bootstrap 5.3.3 CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<!-- FontAwesome 6.5.2 -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<!-- Google Font Poppins -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg-primary: #0b1120;
+  --bg-secondary: #0f172a;
+  --card-bg: #1e293b;
+  --card-border: #334155;
+  --input-bg: #0f172a;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  
+  --navy-accent: #1e40af;
+  --blue-bright: #38bdf8;
+  --emerald: #10b981;
+  --emerald-dark: #059669;
+  --amber: #f59e0b;
+  --purple: #c084fc;
+  --rose: #fb7185;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-main);
+  font-family: 'Poppins', sans-serif;
+  min-height: 100vh;
+}
+
+/* Header UI */
+.header-box {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  border: 1px solid #334155;
+  border-bottom: 3px solid var(--emerald);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+/* Stepper Wizard */
+.wizard-steps {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  margin-bottom: 2rem;
+}
+
+.wizard-steps::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: #334155;
+  z-index: 1;
+  transform: translateY(-50%);
+}
+
+.wizard-step {
+  position: relative;
+  z-index: 2;
+  background: var(--bg-secondary);
+  border: 2px solid #334155;
+  color: var(--text-muted);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.wizard-step-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+}
+
+.wizard-step-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-align: center;
+  transition: color 0.3s ease;
+}
+
+.wizard-step-item.active .wizard-step {
+  background: var(--emerald-dark);
+  border-color: var(--emerald);
+  color: #ffffff;
+  box-shadow: 0 0 15px rgba(16, 185, 129, 0.4);
+}
+
+.wizard-step-item.active .wizard-step-label {
+  color: var(--emerald);
+}
+
+.wizard-step-item.completed .wizard-step {
+  background: #1e3a8a;
+  border-color: var(--blue-bright);
+  color: #ffffff;
+}
+
+/* Card & Form UI */
+.card-custom {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.form-label {
+  color: #e2e8f0;
+  font-weight: 500;
+  font-size: 0.88rem;
+  margin-bottom: 0.4rem;
+}
+
+.form-control, .form-select {
+  background: var(--input-bg);
+  border: 1px solid #334155;
+  color: #f8fafc;
+  font-size: 0.88rem;
+  border-radius: 8px;
+  padding: 0.6rem 0.8rem;
+}
+
+.form-control:focus, .form-select:focus {
+  background: var(--input-bg);
+  border-color: var(--emerald);
+  color: #ffffff;
+  box-shadow: 0 0 0 0.25rem rgba(16, 185, 129, 0.2);
+}
+
+.form-control::placeholder { color: #64748b; }
+.form-select option { background: #0f172a; color: #f8fafc; }
+
+/* Preset Card Buttons */
+.preset-card {
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 12px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.preset-card:hover {
+  border-color: var(--blue-bright);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(56, 189, 248, 0.15);
+}
+
+/* Variable and Dimension Boxes */
+.var-card {
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-left: 4px solid var(--blue-bright);
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.dim-card {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+.ind-card {
+  background: #0f172a;
+  border: 1px solid #283548;
+  border-radius: 6px;
+  padding: 10px;
+  margin-bottom: 8px;
+}
+
+/* Badges and Buttons */
+.pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  background: #0f172a;
+  border: 1px solid #334155;
+  color: var(--blue-bright);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.btn-emerald {
+  background: linear-gradient(135deg, var(--emerald), var(--emerald-dark));
+  color: #ffffff;
+  font-weight: 600;
+  border: 0;
+  border-radius: 8px;
+  padding: 0.6rem 1.2rem;
+  transition: all 0.2s ease;
+}
+
+.btn-emerald:hover {
+  background: linear-gradient(135deg, #34d399, #047857);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+.btn-outline-custom {
+  border: 1px solid #334155;
+  color: #cbd5e1;
+  background: transparent;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+.btn-outline-custom:hover {
+  background: #334155;
+  color: #ffffff;
+}
+
+/* Section Outputs */
+.output-title-card {
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  border-left: 5px solid var(--emerald);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+/* Panoramic Consistency Table UI */
+.table-panoramic {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  color: #f8fafc;
+  font-size: 0.84rem;
+}
+
+.table-panoramic th {
+  background: #0f172a;
+  color: var(--emerald);
+  padding: 12px;
+  font-weight: 600;
+  border-bottom: 2px solid var(--emerald);
+  border-right: 1px solid #334155;
+  text-align: center;
+}
+
+.table-panoramic td {
+  background: #1e293b;
+  border-bottom: 1px solid #334155;
+  border-right: 1px solid #334155;
+  padding: 14px;
+  vertical-align: top;
+  line-height: 1.5;
+}
+
+.table-panoramic tr td:first-child, .table-panoramic tr th:first-child {
+  border-left: 1px solid #334155;
+}
+
+/* Questionnaire Standalone Styling */
+.questionnaire-box {
+  background: #ffffff;
+  color: #1e293b;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.questionnaire-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+  color: #0f172a;
+  font-size: 0.85rem;
+}
+
+.questionnaire-table th {
+  background: #e2e8f0;
+  color: #0f172a;
+  padding: 8px;
+  border: 1px solid #cbd5e1;
+  text-align: center;
+}
+
+.questionnaire-table td {
+  padding: 8px;
+  border: 1px solid #cbd5e1;
+  vertical-align: middle;
+}
+
+/* Toast Notifications */
+.toast-container-custom {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 1080;
+}
+
+.custom-toast {
+  background: #0f172a;
+  color: #ffffff;
+  border: 1px solid var(--emerald);
+  border-radius: 10px;
+  padding: 14px 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+  display: none;
+}
+
+@media print {
+  body { background: white; color: #111; }
+  .no-print { display: none !important; }
+  .card-custom { background: white; color: #111; border: 1px solid #ccc; box-shadow: none; }
+  .questionnaire-box { background: white; color: #111; box-shadow: none; border: 1px solid #ccc; }
+  .table-panoramic td, .table-panoramic th { background: white !important; color: #111 !important; border: 1px solid #444 !important; }
+}
+</style>
+</head>
+
+<body class="py-4">
+<div class="container-xl px-3 px-md-4">
+
+<!-- ENCABEZADO INSTITUCIONAL -->
+<header class="header-box p-4 mb-4 text-center">
+  <div class="d-flex justify-content-center align-items-center gap-2 mb-2">
+    <i class="fa-solid fa-graduation-cap text-emerald fa-2x"></i>
+    <h2 class="fw-bold mb-0 text-white">Tituladora y Creadora Metodológica UNASAM</h2>
+  </div>
+  <p class="text-info fw-medium mb-3">Escuela Profesional de Administración — FAT - Facultad de Administración y Turismo</p>
+  <div class="d-flex flex-wrap justify-content-center gap-2">
+    <span class="pill-badge"><i class="fa-solid fa-shield-halved text-emerald"></i> Alcance Exclusivo: Correlacional y Explicativo</span>
+    <span class="pill-badge"><i class="fa-solid fa-wand-magic-sparkles text-amber"></i> Ítems 100% Autogenerados</span>
+    <span class="pill-badge"><i class="fa-solid fa-clipboard-question text-cyan"></i> Cuestionario Independiente Listo para Aplicar</span>
+  </div>
+</header>
+
+<!-- STEPPER WIZARD GUIADO -->
+<div class="wizard-steps no-print">
+  <div class="wizard-step-item active" id="step-head-1" onclick="irAlPaso(1)">
+    <div class="wizard-step">1</div>
+    <div class="wizard-step-label">Alcance y Título</div>
+  </div>
+  <div class="wizard-step-item" id="step-head-2" onclick="irAlPaso(2)">
+    <div class="wizard-step">2</div>
+    <div class="wizard-step-label">Variables y Ejemplos</div>
+  </div>
+  <div class="wizard-step-item" id="step-head-3" onclick="irAlPaso(3)">
+    <div class="wizard-step">3</div>
+    <div class="wizard-step-label">Contexto y Enfoque</div>
+  </div>
+  <div class="wizard-step-item" id="step-head-4" onclick="irAlPaso(4)">
+    <div class="wizard-step">4</div>
+    <div class="wizard-step-label">Resultados y Matrices</div>
+  </div>
+</div>
+
+<!-- CONTENEDOR PRINCIPAL DEL PASO A PASO -->
+<div class="row g-4">
+<div class="col-12">
+
+<!-- ================= PASO 1: ALCANCE Y TÍTULO ================= -->
+<div id="step-content-1" class="card-custom p-4">
+  <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom border-secondary">
+    <h5 class="fw-bold text-emerald mb-0">
+      <i class="fa-solid fa-sliders me-2"></i>Paso 1: Configuración de Alcance y Conectores del Título
+    </h5>
+    <span class="badge bg-dark border border-secondary text-light">Paso 1 de 4</span>
+  </div>
+
+  <p class="text-muted small mb-4">
+    Elija la estructura de sus variables y el conector gramatical para el título de su investigación.
+  </p>
+
+  <div class="row g-3">
+    <div class="col-md-6">
+      <label class="form-label">Estructura de Investigación:</label>
+      <select id="tipoEstudio" class="form-select" onchange="actualizarModoVariables(); actualizarPrevisualizacionTitulo(); guardarBorrador();">
+        <option value="bivariado">Bivariada (Variable 1 y Variable 2)</option>
+        <option value="multivariado">Multivariada (Múltiples V. Independientes + V. Dependiente)</option>
+      </select>
+    </div>
+
+    <div class="col-md-6">
+      <label class="form-label">Alcance / Nivel (Exigido en Titulación UNASAM):</label>
+      <select id="nivelAlcance" class="form-select" onchange="actualizarConectorSegunNivel(); actualizarPrevisualizacionTitulo(); guardarBorrador();">
+        <option value="correlacional">Correlacional (Mide grado de asociación entre variables)</option>
+        <option value="explicativo">Explicativo / Causal (Mide influencia o causa-efecto)</option>
+      </select>
+    </div>
+
+    <div class="col-md-6">
+      <label class="form-label">Conector Gramatical Sugerido para el Título:</label>
+      <select id="selectConector" class="form-select" onchange="evaluarConectorPersonalizado(); actualizarPrevisualizacionTitulo(); guardarBorrador();">
+        <option value="Y SU RELACIÓN CON">Y SU RELACIÓN CON</option>
+        <option value="E INFLUENCIA EN">E INFLUENCIA EN</option>
+        <option value="Y SU IMPACTO EN">Y SU IMPACTO EN</option>
+        <option value="Y SU INCIDENCIA EN">Y SU INCIDENCIA EN</option>
+        <option value="CUSTOM">-- Conector Personalizado --</option>
+      </select>
+    </div>
+
+    <div class="col-md-6" id="divCustomConector" style="display:none;">
+      <label class="form-label">Escriba su Conector Personalizado:</label>
+      <input id="inputCustomConector" class="form-control" placeholder="Ej. Y SU EFECTO DIRECTO EN" oninput="actualizarPrevisualizacionTitulo(); guardarBorrador();">
+    </div>
+  </div>
+
+  <!-- PREVISUALIZADOR EN TIEMPO REAL DEL TÍTULO -->
+  <div class="mt-4 p-3 rounded" style="background: #0f172a; border: 1px dashed #334155;">
+    <small class="text-cyan fw-bold d-block mb-1"><i class="fa-solid fa-eye me-1"></i> Previsualización del Título del Proyecto:</small>
+    <div id="previewTituloDraft" class="fw-bold text-emerald fs-6 text-uppercase">
+      [VARIABLE 1] Y SU RELACIÓN CON [VARIABLE 2] EN [POBLACIÓN], [LUGAR] - [AÑO]
+    </div>
+  </div>
+
+  <div class="d-flex justify-content-end mt-4">
+    <button type="button" class="btn btn-emerald px-4" onclick="irAlPaso(2)">
+      Siguiente: Configurar Variables <i class="fa-solid fa-arrow-right ms-2"></i>
+    </button>
+  </div>
+</div>
+
+<!-- ================= PASO 2: VARIABLES Y EJEMPLOS ================= -->
+<div id="step-content-2" class="card-custom p-4" style="display:none;">
+  <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom border-secondary">
+    <h5 class="fw-bold text-emerald mb-0">
+      <i class="fa-solid fa-cubes me-2"></i>Paso 2: Variables, Dimensiones e Indicadores
+    </h5>
+    <span class="badge bg-dark border border-secondary text-light">Paso 2 de 4</span>
+  </div>
+
+  <!-- BIBLIOTECA DE PLANTILLAS Y EJEMPLOS RÁPIDOS PARA ADMINISTRACIÓN -->
+  <div class="mb-4">
+    <label class="form-label text-cyan fw-semibold">
+      <i class="fa-solid fa-bolt me-1"></i> ¿No estás seguro de qué temas usar? Carga una plantilla rápida de Administración (1-Clic):
+    </label>
+    <div class="row g-2 mt-1">
+      <div class="col-md-3 col-6">
+        <div class="preset-card" onclick="cargarPlantillaPreset('gestion_desempeno')">
+          <small class="fw-bold text-emerald d-block">Ejemplo 1</small>
+          <span class="small text-light">Gestión Administrativa vs Desempeño Laboral</span>
+        </div>
+      </div>
+      <div class="col-md-3 col-6">
+        <div class="preset-card" onclick="cargarPlantillaPreset('liderazgo_clima')">
+          <small class="fw-bold text-cyan d-block">Ejemplo 2</small>
+          <span class="small text-light">Liderazgo Transformacional vs Clima Organizacional</span>
+        </div>
+      </div>
+      <div class="col-md-3 col-6">
+        <div class="preset-card" onclick="cargarPlantillaPreset('capacitacion_productividad')">
+          <small class="fw-bold text-amber d-block">Ejemplo 3</small>
+          <span class="small text-light">Capacitación Laboral vs Productividad</span>
+        </div>
+      </div>
+      <div class="col-md-3 col-6">
+        <div class="preset-card" onclick="cargarPlantillaPreset('marketing_calidad')">
+          <small class="fw-bold text-purple d-block">Ejemplo 4</small>
+          <span class="small text-light">Marketing Digital vs Calidad de Servicio</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="variablesContainer">
+    <!-- Renderizado dinámico -->
+  </div>
+
+  <button type="button" onclick="agregarVariableExtra()" id="btnAddVar" class="btn btn-sm btn-outline-custom w-100 mb-4" style="display:none;">
+    <i class="fa-solid fa-plus me-1 text-emerald"></i> Agregar otra Variable Independiente (X)
+  </button>
+
+  <div class="d-flex justify-content-between mt-4">
+    <button type="button" class="btn btn-outline-custom" onclick="irAlPaso(1)">
+      <i class="fa-solid fa-arrow-left me-2"></i> Anterior
+    </button>
+    <button type="button" class="btn btn-emerald px-4" onclick="irAlPaso(3)">
+      Siguiente: Contexto y Enfoque <i class="fa-solid fa-arrow-right ms-2"></i>
+    </button>
+  </div>
+</div>
+
+<!-- ================= PASO 3: CONTEXTO Y ENFOQUE ================= -->
+<div id="step-content-3" class="card-custom p-4" style="display:none;">
+  <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom border-secondary">
+    <h5 class="fw-bold text-emerald mb-0">
+      <i class="fa-solid fa-location-dot me-2"></i>Paso 3: Población, Ámbito y Enfoque del Estudio
+    </h5>
+    <span class="badge bg-dark border border-secondary text-light">Paso 3 de 4</span>
+  </div>
+
+  <div class="row g-3 mb-3">
+    <div class="col-md-12">
+      <label class="form-label">Población / Unidad de Análisis:</label>
+      <input id="poblacion" class="form-control" placeholder="Ej. trabajadores de la Municipalidad Provincial de Huaraz" oninput="actualizarPrevisualizacionTitulo(); guardarBorrador();">
+    </div>
+
+    <div class="col-md-7">
+      <label class="form-label">Lugar / Ámbito Institucional:</label>
+      <input id="lugar" class="form-control" placeholder="Ej. Huaraz" oninput="actualizarPrevisualizacionTitulo(); guardarBorrador();">
+    </div>
+
+    <div class="col-md-5">
+      <label class="form-label">Año de Ejecución:</label>
+      <input id="anio" class="form-control" placeholder="Ej. 2026" oninput="actualizarPrevisualizacionTitulo(); guardarBorrador();">
+    </div>
+
+    <div class="col-md-6">
+      <label class="form-label">Enfoque de Investigación:</label>
+      <select id="enfoque" class="form-select" onchange="guardarBorrador()">
+        <option value="Cuantitativo">Cuantitativo (Estándar recomendado)</option>
+        <option value="Mixto">Mixto</option>
+      </select>
+    </div>
+
+    <div class="col-md-6">
+      <label class="form-label">Diseño Metodológico:</label>
+      <select id="tipoDiseno" class="form-select" onchange="guardarBorrador()">
+        <option value="No experimental - Transversal">No experimental - Transversal</option>
+        <option value="No experimental - Longitudinal">No experimental - Longitudinal</option>
+        <option value="Cuasiexperimental">Cuasiexperimental</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="d-flex justify-content-between mt-4">
+    <button type="button" class="btn btn-outline-custom" onclick="irAlPaso(2)">
+      <i class="fa-solid fa-arrow-left me-2"></i> Anterior
+    </button>
+    <button type="button" class="btn btn-emerald px-4" onclick="generarYPasarAlPaso4()">
+      <i class="fa-solid fa-wand-magic-sparkles me-2"></i> Generar Proyecto Completo y Matrices
+    </button>
+  </div>
+</div>
+
+<!-- ================= PASO 4: RESULTADOS, CUESTIONARIO Y MATRICES ================= -->
+<div id="step-content-4" style="display:none;">
+
+  <!-- ACCIONES RAPIDAS -->
+  <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2 no-print">
+    <button type="button" class="btn btn-outline-custom" onclick="irAlPaso(3)">
+      <i class="fa-solid fa-arrow-left me-2"></i> Editar Datos
+    </button>
+    <div class="d-flex flex-wrap gap-2">
+      <button onclick="copiarPortapapeles()" class="btn btn-info text-dark fw-bold">
+        <i class="fa-solid fa-copy me-2"></i>Copiar Todo
+      </button>
+      <button onclick="descargarWordGarantizado()" class="btn btn-success fw-bold">
+        <i class="fa-solid fa-file-word me-2"></i>Descargar Word (.doc Horizontal)
+      </button>
+      <button onclick="window.print()" class="btn btn-outline-light">
+        <i class="fa-solid fa-print me-2"></i>Imprimir / PDF
+      </button>
+    </div>
+  </div>
+
+  <div id="exportContent">
+
+    <!-- TITULO PROPUESTO -->
+    <div class="output-title-card mb-4">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge bg-success text-white">Título de Investigación Propuesto — UNASAM</span>
+        <span class="hint text-emerald fw-semibold" id="outBadgeNivel"></span>
+      </div>
+      <h4 id="outTitulo" class="fw-bold text-emerald mb-0 text-uppercase"></h4>
+    </div>
+
+    <!-- SÍNTESIS METODOLÓGICA -->
+    <div class="card-custom p-4 mb-4">
+      <h5 class="fw-bold text-cyan mb-3"><i class="fa-solid fa-compass-drafting me-2"></i>Ficha Metodológica Resumida</h5>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <p class="mb-1"><strong>Alcance:</strong> <span id="outAlcance"></span></p>
+          <p class="mb-1"><strong>Enfoque:</strong> <span id="outEnfoque"></span></p>
+        </div>
+        <div class="col-md-6">
+          <p class="mb-1"><strong>Diseño:</strong> <span id="outDiseno"></span></p>
+          <p class="mb-1"><strong>Prueba Estadística Sugerida:</strong> <span id="outEstadistico" class="text-emerald fw-bold"></span></p>
+        </div>
+      </div>
+      <p class="small text-muted mt-2 mb-0" id="outRazon"></p>
+    </div>
+
+    <!-- FORMULACIÓN DE PROBLEMAS, OBJETIVOS E HIPÓTESIS -->
+    <div class="row g-3 mb-4">
+      <div class="col-md-4">
+        <div class="card-custom p-3 h-100">
+          <h6 class="fw-bold text-rose mb-3"><i class="fa-solid fa-circle-question me-1"></i> Problemas</h6>
+          <p class="small fw-bold mb-1">General:</p>
+          <p id="outProbGen" class="small fst-italic ps-2 border-start border-danger border-2 text-light"></p>
+          <p class="small fw-bold mb-1">Específicos:</p>
+          <ol id="outProbEsp" class="small ps-3 mb-0 text-light"></ol>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card-custom p-3 h-100">
+          <h6 class="fw-bold text-emerald mb-3"><i class="fa-solid fa-bullseye me-1"></i> Objetivos</h6>
+          <p class="small fw-bold mb-1">General:</p>
+          <p id="outObjGen" class="small fst-italic ps-2 border-start border-success border-2 text-light"></p>
+          <p class="small fw-bold mb-1">Específicos:</p>
+          <ol id="outObjEsp" class="small ps-3 mb-0 text-light"></ol>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card-custom p-3 h-100">
+          <h6 class="fw-bold text-purple mb-3"><i class="fa-solid fa-lightbulb me-1"></i> Hipótesis</h6>
+          <p class="small fw-bold mb-1">General:</p>
+          <p id="outHipGen" class="small fst-italic ps-2 border-start border-warning border-2 text-light"></p>
+          <p class="small fw-bold mb-1">Específicas:</p>
+          <ol id="outHipEsp" class="small ps-3 mb-0 text-light"></ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- CUESTIONARIO COMPLETO INDEPENDIENTE (VISTA FORMAL) -->
+    <div class="questionnaire-box mb-4">
+      <div class="border-bottom pb-3 mb-3 text-center">
+        <h5 class="fw-bold mb-1 text-uppercase" style="color:#0f172a;">Cuestionario de Investigación Organizacional</h5>
+        <p class="small text-secondary mb-0">Escuela Profesional de Administración — FAT - Facultad de Administración y Turismo</p>
+      </div>
+
+      <div class="p-3 mb-3 rounded" style="background:#f1f5f9; border:1px solid #cbd5e1; font-size:0.83rem;">
+        <strong>Instrucciones para el encuestado:</strong> Estimado participante, a continuación se presentan una serie de afirmaciones referentes a su entidad. Marque con una (X) la opción que mejor refleje su opinión, según la siguiente escala:
+        <div class="d-flex flex-wrap justify-content-between mt-2 font-weight-bold text-dark text-center">
+          <span><strong>1</strong> = Nunca</span>
+          <span><strong>2</strong> = Casi Nunca</span>
+          <span><strong>3</strong> = A veces</span>
+          <span><strong>4</strong> = Casi Siempre</span>
+          <span><strong>5</strong> = Siempre</span>
+        </div>
+      </div>
+
+      <div id="cuestionarioBody">
+        <!-- Generado dinámicamente -->
+      </div>
+    </div>
+
+    <!-- MATRIZ DE CONSISTENCIA PANORÁMICA LIMPIAMENTE ESPACIADA -->
+    <div class="card-custom p-4 mb-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="fw-bold text-emerald mb-0">
+          <i class="fa-solid fa-table-columns me-2"></i>Matriz de Consistencia Metodológica Panorámica
+        </h5>
+        <span class="badge bg-dark border border-emerald text-emerald">Estándar Oficial UNASAM</span>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table-panoramic" id="tablaConsistencia">
+          <thead>
+            <tr>
+              <th style="width:16%">Problemas</th>
+              <th style="width:16%">Objetivos</th>
+              <th style="width:16%">Hipótesis</th>
+              <th style="width:18%">Variables y Dimensiones</th>
+              <th style="width:18%">Indicadores e Ítems</th>
+              <th style="width:16%">Metodología</th>
+            </tr>
+          </thead>
+          <tbody id="outMatrizConsistencia"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- MATRIZ DE OPERACIONALIZACIÓN DE VARIABLES -->
+    <div class="card-custom p-4 mb-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="fw-bold text-cyan mb-0">
+          <i class="fa-solid fa-list-check me-2"></i>Matriz de Operacionalización de Variables
+        </h5>
+        <span class="badge bg-dark border border-cyan text-cyan">7 Columnas Institucionales</span>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table-panoramic">
+          <thead>
+            <tr>
+              <th style="width:14%">Variable / Rol</th>
+              <th style="width:20%">Definición Conceptual (Autor / APA)</th>
+              <th style="width:16%">Definición Operacional</th>
+              <th style="width:14%">Dimensiones</th>
+              <th style="width:14%">Indicadores</th>
+              <th style="width:12%">Rango de Ítems</th>
+              <th style="width:10%">Escala</th>
+            </tr>
+          </thead>
+          <tbody id="outOperBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- CRÉDITOS NORMATIVOS Y SUSTENTO AUTORAL -->
+    <div class="card-custom p-4 border border-emerald text-center">
+      <h6 class="fw-bold text-emerald mb-2">
+        <i class="fa-solid fa-book-bookmark me-2"></i> Fuentes y Metodología Autoral
+      </h6>
+      <p class="small text-muted mb-2">
+        Alineado a los modelos metodológicos de la <strong>Escuela Profesional de Administración — FAT - Facultad de Administración y Turismo</strong>:
+      </p>
+      <div class="d-flex flex-wrap justify-content-center gap-2 mb-2">
+        <span class="pill-badge"><i class="fa-solid fa-book me-1"></i> Hernández-Sampieri, R.</span>
+        <span class="pill-badge"><i class="fa-solid fa-book me-1"></i> Vara Horna, A.</span>
+        <span class="pill-badge"><i class="fa-solid fa-book me-1"></i> Vara, C.</span>
+        <span class="pill-badge"><i class="fa-solid fa-book me-1"></i> Villanueva, L.</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</div>
+</div>
+</div>
+
+<!-- TOAST CUSTOM -->
+<div class="toast-container-custom">
+  <div id="customToast" class="custom-toast">
+    <span id="toastMessage"></span>
+  </div>
+</div>
+
+<!-- Bootstrap 5 JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+let dimCount = {};
+let extraViCount = 2;
+const $ = id => document.getElementById(id);
+
+/* BANCO DE PLANTILLAS PRESET DE ADMINISTRACIÓN */
+const PLANTILLAS = {
+  gestion_desempeno: {
+    tipo: 'bivariado',
+    nivel: 'explicativo',
+    conector: 'E INFLUENCIA EN',
+    v1: {
+      nombre: 'Gestión Administrativa',
+      concepto: 'Proceso de planificación, organización, dirección y control de los recursos de la organización para alcanzar las metas institucionales (Chiavenato, 2020).',
+      dims: [
+        { dim: 'Planificación Estratégica', inds: ['Cumplimiento de planes operacionales', 'Asignación eficiente de presupuestos'] },
+        { dim: 'Control Institucional', inds: ['Evaluación periódica de metas', 'Supervisión de procesos internos'] }
+      ]
+    },
+    v2: {
+      nombre: 'Desempeño Laboral',
+      concepto: 'Nivel de rendimiento y efectividad de las actividades realizadas por el empleado en su puesto de trabajo (Robbins & Judge, 2019).',
+      dims: [
+        { dim: 'Eficiencia Laboral', inds: ['Uso adecuado de recursos', 'Cumplimiento de plazos de entrega'] },
+        { dim: 'Calidad de Trabajo', inds: ['Precisión en la ejecución de tareas', 'Satisfacción del usuario interno'] }
+      ]
+    },
+    poblacion: 'trabajadores de la Municipalidad Provincial de Huaraz',
+    lugar: 'Huaraz',
+    anio: '2026'
+  },
+  liderazgo_clima: {
+    tipo: 'bivariado',
+    nivel: 'correlacional',
+    conector: 'Y SU RELACIÓN CON',
+    v1: {
+      nombre: 'Liderazgo Transformacional',
+      concepto: 'Estilo de liderazgo que inspira y motiva a los colaboradores a transcender sus intereses personales en favor del objetivo de la entidad (Bass, 1985).',
+      dims: [
+        { dim: 'Motivación Inspiracional', inds: ['Fomento del trabajo en equipo', 'Comunicación de la visión institucional'] },
+        { dim: 'Consideración Individualizada', inds: ['Atención a necesidades personales', 'Retroalimentación constructiva'] }
+      ]
+    },
+    v2: {
+      nombre: 'Clima Organizacional',
+      concepto: 'Percepción compartida de los empleados respecto al ambiente físico, social y psicológico de su trabajo (Litwin & Stringer, 1968).',
+      dims: [
+        { dim: 'Relaciones Interpersonales', inds: ['Compañerismo y confianza', 'Resolución asertiva de conflictos'] },
+        { dim: 'Reconocimiento Laboral', inds: ['Incentivos por logros', 'Valoración del esfuerzo'] }
+      ]
+    },
+    poblacion: 'colaboradores de la Empresa de Transportes Ancash S.A.',
+    lugar: 'Huaraz',
+    anio: '2026'
+  },
+  capacitacion_productividad: {
+    tipo: 'bivariado',
+    nivel: 'explicativo',
+    conector: 'Y SU IMPACTO EN',
+    v1: {
+      nombre: 'Capacitación Laboral',
+      concepto: 'Proceso continuo de adquisición de conocimientos, habilidades y actitudes para mejorar el desempeño del cargo (Siliceo, 2018).',
+      dims: [
+        { dim: 'Programas de Formación', inds: ['Frecuencia de talleres y cursos', 'Pertinencia de los contenidos'] },
+        { dim: 'Evaluación del Aprendizaje', inds: ['Aplicación de lo aprendido', 'Medición de competencias adquiridas'] }
+      ]
+    },
+    v2: {
+      nombre: 'Productividad Organizacional',
+      concepto: 'Relación entre los bienes o servicios producidos y los recursos requeridos para su generación (Prokopenko, 1989).',
+      dims: [
+        { dim: 'Rendimiento Operativo', inds: ['Volumen de trámites procesados', 'Reducción de tiempos de espera'] },
+        { dim: 'Optimizacion de Costos', inds: ['Ahorro de materiales de oficina', 'Aprovechamiento del tiempo laboral'] }
+      ]
+    },
+    poblacion: 'personal administrativo del Hospital Víctor Ramos Guardia',
+    lugar: 'Huaraz',
+    anio: '2026'
+  },
+  marketing_calidad: {
+    tipo: 'bivariado',
+    nivel: 'explicativo',
+    conector: 'Y SU INCIDENCIA EN',
+    v1: {
+      nombre: 'Marketing Digital',
+      concepto: 'Conjunto de estrategias promocionales ejecutadas en medios y canales informáticos para conectar con usuarios (Kotler & Armstrong, 2021).',
+      dims: [
+        { dim: 'Presencia en Redes Sociales', inds: ['Interacción con usuarios', 'Publicación de contenido relevante'] },
+        { dim: 'Atención Digital', inds: ['Tiempo de respuesta a consultas', 'Facilidad de trámites en web'] }
+      ]
+    },
+    v2: {
+      nombre: 'Calidad de Servicio',
+      concepto: 'Grado en que el servicio prestado satisface o excede las expectativas del usuario o cliente (Parasuraman, Zeithaml & Berry, 1988).',
+      dims: [
+        { dim: 'Fiabilidad del Servicio', inds: ['Cumplimiento de compromisos', 'Seguridad en la atención'] },
+        { dim: 'Empatía con el Usuario', inds: ['Trato amable y cordial', 'Solución rápida a reclamos'] }
+      ]
+    },
+    poblacion: 'usuarios del Gobierno Regional de Áncash',
+    lugar: 'Huaraz',
+    anio: '2026'
+  }
+};
+
+function showToast(msg) {
+  const toast = $('customToast');
+  $('toastMessage').textContent = msg;
+  toast.style.display = 'block';
+  setTimeout(() => { toast.style.display = 'none'; }, 3200);
+}
+
+function esc(s){
+  return String(s || '').replace(/[&<>"']/g, c => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[c]));
+}
+
+function capitalizar(t){
+  return t ? t.charAt(0).toUpperCase() + t.slice(1) : '';
+}
+
+function minusculaInicial(t){
+  return t ? t.charAt(0).toLowerCase() + t.slice(1) : '';
+}
+
+/* MANEJO DE PASOS (WIZARD STEPPER) */
+function irAlPaso(nStep) {
+  for(let i=1; i<=4; i++) {
+    const head = $(`step-head-${i}`);
+    const content = $(`step-content-${i}`);
+    if(head && content) {
+      head.classList.remove('active', 'completed');
+      if(i < nStep) head.classList.add('completed');
+      if(i === nStep) head.classList.add('active');
+      content.style.display = (i === nStep) ? 'block' : 'none';
+    }
+  }
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function evaluarConectorPersonalizado() {
+  const sel = $('selectConector').value;
+  const divCustom = $('divCustomConector');
+  if(sel === 'CUSTOM') {
+    divCustom.style.display = 'block';
+  } else {
+    divCustom.style.display = 'none';
+  }
+}
+
+function obtenerConectorActual() {
+  const sel = $('selectConector').value;
+  if(sel === 'CUSTOM') {
+    const customVal = $('inputCustomConector').value.trim();
+    return customVal ? customVal.toUpperCase() : 'Y SU RELACIÓN CON';
+  }
+  return sel;
+}
+
+function actualizarConectorSegunNivel() {
+  const niv = $('nivelAlcance').value;
+  const sel = $('selectConector');
+  if(niv === 'explicativo' && (sel.value === 'Y SU RELACIÓN CON')) {
+    sel.value = 'E INFLUENCIA EN';
+  } else if(niv === 'correlacional' && (sel.value === 'E INFLUENCIA EN')) {
+    sel.value = 'Y SU RELACIÓN CON';
+  }
+  evaluarConectorPersonalizado();
+}
+
+function actualizarPrevisualizacionTitulo() {
+  const vars = obtenerVariablesDraft();
+  const conector = obtenerConectorActual();
+  const p = $('poblacion').value.trim() || '[POBLACIÓN]';
+  const l = $('lugar').value.trim() || '[LUGAR]';
+  const a = $('anio').value.trim() || '[AÑO]';
+  const tipo = $('tipoEstudio').value;
+
+  let title = '';
+  if(tipo === 'bivariado') {
+    const v1 = vars.v1 || '[VARIABLE 1]';
+    const v2 = vars.v2 || '[VARIABLE 2]';
+    title = `${v1} ${conector} ${v2} EN ${p}, ${l} - ${a}`;
+  } else {
+    const vInds = vars.vInds.length ? vars.vInds.join(', ') : '[VARIABLES INDEPENDIENTES]';
+    const vDep = vars.vDep || '[VARIABLE DEPENDIENTE]';
+    title = `${vInds} ${conector} ${vDep} EN ${p}, ${l} - ${a}`;
+  }
+  $('previewTituloDraft').textContent = title.toUpperCase();
+}
+
+function obtenerVariablesDraft() {
+  const v1 = $('v1')?.value.trim();
+  const v2 = $('v2')?.value.trim();
+  const vDep = $('vd')?.value.trim();
+  const vInds = [];
+  document.querySelectorAll('#variablesContainer input[id^="vi"]').forEach(inp => {
+    if(inp.value.trim()) vInds.push(inp.value.trim());
+  });
+  return { v1, v2, vDep, vInds };
+}
+
+function actualizarModoVariables() {
+  const tipo = $('tipoEstudio').value;
+  const container = $('variablesContainer');
+  const btnAdd = $('btnAddVar');
+  container.innerHTML = '';
+  dimCount = {};
+  extraViCount = 2;
+
+  if(tipo === 'bivariado') {
+    btnAdd.style.display = 'none';
+    renderVarInput('v1', 'Variable 1 (V1):', 'Ej. Gestión Administrativa');
+    renderVarInput('v2', 'Variable 2 (V2):', 'Ej. Desempeño Laboral');
+  } else {
+    btnAdd.style.display = 'block';
+    renderVarInput('vi1', 'Variable Independiente 1 (X1):', 'Ej. Liderazgo Transformacional');
+    renderVarInput('vi2', 'Variable Independiente 2 (X2):', 'Ej. Clima Organizacional');
+    renderVarInput('vd', 'Variable Dependiente (Y):', 'Ej. Productividad Laboral');
+  }
+}
+
+function renderVarInput(id, labelText, placeholderName) {
+  const container = $('variablesContainer');
+  const div = document.createElement('div');
+  div.className = 'var-card';
+  div.id = `var-wrapper-${id}`;
+  div.innerHTML = `
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <label class="form-label text-cyan fw-bold mb-0">${labelText}</label>
+    </div>
+    <input id="${id}" class="form-control mb-2" placeholder="${placeholderName}" required oninput="actualizarPrevisualizacionTitulo(); sugerirDefinicionOperacional('${id}'); guardarBorrador();">
+    
+    <label class="form-label mb-1 text-muted small">Definición Conceptual (Autor / Cita APA):</label>
+    <textarea id="concept-${id}" class="form-control mb-2" rows="2" placeholder="Ej. Según Chiavenato (2020), es el proceso de planear, organizar, dirigir y controlar..." oninput="guardarBorrador()"></textarea>
+
+    <div class="d-flex justify-content-between align-items-center mb-1">
+      <label class="form-label mb-0 text-muted small">Definición Operacional:</label>
+      <button type="button" class="btn btn-sm text-cyan py-0 px-1" style="font-size:0.75rem;" onclick="sugerirDefinicionOperacional('${id}')"><i class="fa-solid fa-rotate me-1"></i>Autocompletar</button>
+    </div>
+    <textarea id="oper-${id}" class="form-control mb-3" rows="2" placeholder="Se medirá mediante un cuestionario en escala Likert..." oninput="guardarBorrador()"></textarea>
+
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <label class="form-label mb-0 text-emerald fw-semibold small">Dimensiones de esta variable:</label>
+      <button type="button" class="btn btn-sm btn-outline-custom py-0 px-2" onclick="agregarDimension('${id}')">+ Dimensión</button>
+    </div>
+    <div id="dims-container-${id}"></div>
+  `;
+  container.appendChild(div);
+  agregarDimension(id);
+}
+
+function agregarVariableExtra() {
+  extraViCount++;
+  const id = `vi${extraViCount}`;
+  const container = $('variablesContainer');
+  const div = document.createElement('div');
+  div.className = 'var-card';
+  div.id = `var-wrapper-${id}`;
+  div.innerHTML = `
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <label class="form-label text-cyan fw-bold mb-0">Variable Independiente ${extraViCount} (X${extraViCount}):</label>
+      <button type="button" class="btn btn-sm btn-outline-danger py-0 px-1" onclick="document.getElementById('var-wrapper-${id}').remove(); guardarBorrador();"><i class="fa-solid fa-trash"></i></button>
+    </div>
+    <input id="${id}" class="form-control mb-2" placeholder="Ej. Motivación Laboral" oninput="actualizarPrevisualizacionTitulo(); sugerirDefinicionOperacional('${id}'); guardarBorrador();">
+    
+    <label class="form-label mb-1 text-muted small">Definición Conceptual (Autor / Cita APA):</label>
+    <textarea id="concept-${id}" class="form-control mb-2" rows="2" placeholder="Definición teórica..." oninput="guardarBorrador()"></textarea>
+
+    <div class="d-flex justify-content-between align-items-center mb-1">
+      <label class="form-label mb-0 text-muted small">Definición Operacional:</label>
+      <button type="button" class="btn btn-sm text-cyan py-0 px-1" style="font-size:0.75rem;" onclick="sugerirDefinicionOperacional('${id}')"><i class="fa-solid fa-rotate me-1"></i>Autocompletar</button>
+    </div>
+    <textarea id="oper-${id}" class="form-control mb-3" rows="2" placeholder="Se medirá cuantitativamente..." oninput="guardarBorrador()"></textarea>
+
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <label class="form-label mb-0 text-emerald fw-semibold small">Dimensiones:</label>
+      <button type="button" class="btn btn-sm btn-outline-custom py-0 px-2" onclick="agregarDimension('${id}')">+ Dimensión</button>
+    </div>
+    <div id="dims-container-${id}"></div>
+  `;
+  const vdWrapper = $('var-wrapper-vd');
+  if(vdWrapper) {
+    container.insertBefore(div, vdWrapper);
+  } else {
+    container.appendChild(div);
+  }
+  agregarDimension(id);
+}
+
+function agregarDimension(tipo, nombreVal='', indsVal=[]) {
+  if(!dimCount[tipo]) dimCount[tipo]=0;
+  const n = ++dimCount[tipo];
+  const box = document.createElement('div');
+  box.className = 'dim-card';
+  box.id = `dim-box-${tipo}-${n}`;
+
+  box.innerHTML = `
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <span class="badge bg-secondary">Dimensión ${n}</span>
+      <button type="button" class="btn btn-sm btn-outline-danger py-0 px-2" onclick="eliminarDimension('${tipo}',${n})"><i class="fa-solid fa-trash"></i></button>
+    </div>
+    <input type="text" class="form-control form-control-sm mb-2 dim-title-${tipo} fw-semibold" placeholder="Nombre de la dimensión ${n}" value="${esc(nombreVal)}" oninput="sugerirDefinicionOperacional('${tipo}'); guardarBorrador();">
+    <div class="ms-1">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <small class="text-info fw-bold"><i class="fa-solid fa-list-check me-1"></i>Indicadores:</small>
+        <button type="button" class="btn btn-sm btn-outline-custom py-0 px-2" onclick="agregarIndicador('${tipo}',${n})">+ Indicador</button>
+      </div>
+      <div id="inds-container-${tipo}-${n}"></div>
+    </div>`;
+
+  $(`dims-container-${tipo}`).appendChild(box);
+
+  if(indsVal.length > 0) {
+    indsVal.forEach(indName => agregarIndicador(tipo, n, indName));
+  } else {
+    agregarIndicador(tipo, n);
+  }
+}
+
+function eliminarDimension(tipo, n) {
+  const c = $(`dims-container-${tipo}`);
+  if(c.querySelectorAll('.dim-card').length <= 1) {
+    showToast('Debe conservar al menos una dimensión por variable.');
+    return;
+  }
+  $(`dim-box-${tipo}-${n}`).remove();
+  sugerirDefinicionOperacional(tipo);
+  guardarBorrador();
+}
+
+function agregarIndicador(tipo, n, valInd='') {
+  const c = $(`inds-container-${tipo}-${n}`);
+  const wrap = document.createElement('div');
+  wrap.className = 'ind-card';
+
+  wrap.innerHTML = `
+    <div class="d-flex justify-content-between align-items-center mb-1">
+      <small class="text-muted">Indicador</small>
+      <button type="button" class="btn btn-sm text-danger py-0" onclick="eliminarIndicador(this, '${tipo}')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <input type="text" class="form-control form-control-sm ind-name-${tipo}-${n}" placeholder="Ej. Cumplimiento de metas de trabajo" value="${esc(valInd)}" oninput="sugerirDefinicionOperacional('${tipo}'); guardarBorrador();">
+  `;
+
+  c.appendChild(wrap);
+}
+
+function eliminarIndicador(btn, tipo) {
+  const c = btn.closest('.ind-card').parentElement;
+  if(c.querySelectorAll('.ind-card').length <= 1) {
+    showToast('Debe conservar al menos un indicador por dimensión.');
+    return;
+  }
+  btn.closest('.ind-card').remove();
+  sugerirDefinicionOperacional(tipo);
+  guardarBorrador();
+}
+
+function sugerirDefinicionOperacional(idVar) {
+  const operArea = $(`oper-${idVar}`);
+  if(!operArea) return;
+  const varName = $(idVar) ? $(idVar).value.trim() : '';
+  const dims = leerDims(idVar);
+  const totalDims = dims.length;
+  let totalInds = 0;
+  dims.forEach(d => totalInds += d.inds.length);
+
+  if(!operArea.value || operArea.dataset.autosuggest === 'true') {
+    if(varName) {
+      operArea.value = `Se medirá mediante un cuestionario ordinal en escala Likert (1=Nunca al 5=Siempre), estructurado en ${totalDims} dimensión(es), ${totalInds} indicador(es) y ${totalInds * 2} ítems autogenerados.`;
+      operArea.dataset.autosuggest = 'true';
+    }
+  }
+}
+
+function cargarPlantillaPreset(presetKey) {
+  const data = PLANTILLAS[presetKey];
+  if(!data) return;
+
+  $('tipoEstudio').value = data.tipo;
+  $('nivelAlcance').value = data.nivel;
+  $('selectConector').value = data.conector;
+  evaluarConectorPersonalizado();
+
+  actualizarModoVariables();
+
+  if(data.tipo === 'bivariado') {
+    $('v1').value = data.v1.nombre;
+    $('concept-v1').value = data.v1.concepto;
+    const dims1 = $(`dims-container-v1`);
+    dims1.innerHTML = ''; dimCount['v1'] = 0;
+    data.v1.dims.forEach(d => agregarDimension('v1', d.dim, d.inds));
+    sugerirDefinicionOperacional('v1');
+
+    $('v2').value = data.v2.nombre;
+    $('concept-v2').value = data.v2.concepto;
+    const dims2 = $(`dims-container-v2`);
+    dims2.innerHTML = ''; dimCount['v2'] = 0;
+    data.v2.dims.forEach(d => agregarDimension('v2', d.dim, d.inds));
+    sugerirDefinicionOperacional('v2');
+  }
+
+  $('poblacion').value = data.poblacion;
+  $('lugar').value = data.lugar;
+  $('anio').value = data.anio;
+
+  actualizarPrevisualizacionTitulo();
+  guardarBorrador();
+  showToast(`¡Plantilla "${presetKey.replace('_',' ')}" cargada con éxito!`);
+}
+
+function leerDims(idVar) {
+  const arr = [];
+  const container = $(`dims-container-${idVar}`);
+  if(!container) return arr;
+  container.querySelectorAll('.dim-card').forEach(b => {
+    const dim = b.querySelector(`.dim-title-${idVar}`).value.trim();
+    const inds = [];
+    b.querySelectorAll('.ind-card').forEach(ic => {
+      const indVal = ic.querySelector(`input[class*="ind-name-"]`).value.trim();
+      if(indVal) inds.push(indVal);
+    });
+    if(dim) arr.push({dim, inds});
+  });
+  return arr;
+}
+
+function obtenerVariablesData() {
+  const tipo = $('tipoEstudio').value;
+  const nivel = $('nivelAlcance').value;
+  let vars = [];
+
+  if(tipo === 'bivariado') {
+    const v1 = $('v1')?.value.trim();
+    const v2 = $('v2')?.value.trim();
+    const c1 = $('concept-v1')?.value.trim();
+    const c2 = $('concept-v2')?.value.trim();
+    const o1 = $('oper-v1')?.value.trim();
+    const o2 = $('oper-v2')?.value.trim();
+    if(v1) vars.push({name: v1, concept: c1, oper: o1, id: 'v1', role: nivel === 'explicativo' ? 'V. Independiente (X)' : 'Variable 1 (V1)'});
+    if(v2) vars.push({name: v2, concept: c2, oper: o2, id: 'v2', role: nivel === 'explicativo' ? 'V. Dependiente (Y)' : 'Variable 2 (V2)'});
+  } else {
+    document.querySelectorAll('#variablesContainer input[id^="vi"]').forEach((inp, idx) => {
+      const val = inp.value.trim();
+      const conc = $(`concept-${inp.id}`)?.value.trim();
+      const oper = $(`oper-${inp.id}`)?.value.trim();
+      if(val) vars.push({name: val, concept: conc, oper: oper, id: inp.id, role: `V. Independiente ${idx+1} (X${idx+1})`});
+    });
+    const vd = $('vd')?.value.trim();
+    const cd = $('concept-vd')?.value.trim();
+    const od = $('oper-vd')?.value.trim();
+    if(vd) vars.push({name: vd, concept: cd, oper: od, id: 'vd', role: 'V. Dependiente (Y)'});
+  }
+  return vars;
+}
+
+function generarItemsAuto(varName, dimName, indName) {
+  const ind = indName ? indName.trim() : 'el aspecto evaluado';
+  const dim = dimName ? dimName.trim() : 'la dimensión correspondiente';
+  const v = varName ? varName.trim() : 'la variable';
+
+  return [
+    `¿Con qué frecuencia en su entidad se evidencia ${minusculaInicial(ind)} en la gestión de ${minusculaInicial(dim)} de ${minusculaInicial(v)}?`,
+    `¿En qué medida considera que se cumple de manera efectiva con ${minusculaInicial(ind)} dentro de su área laboral?`
+  ];
+}
+
+/* PERSISTENCIA EN LOCALSTORAGE */
+function guardarBorrador() {
+  const varsData = [];
+  document.querySelectorAll('#variablesContainer .var-card').forEach(wrapper => {
+    const mainInput = wrapper.querySelector('input[id]');
+    if(!mainInput) return;
+    const id = mainInput.id;
+    varsData.push({
+      id: id,
+      name: mainInput.value,
+      concept: $(`concept-${id}`)?.value || '',
+      oper: $(`oper-${id}`)?.value || '',
+      dims: leerDims(id)
+    });
+  });
+
+  const data = {
+    tipoEstudio: $('tipoEstudio').value,
+    nivelAlcance: $('nivelAlcance').value,
+    selectConector: $('selectConector').value,
+    inputCustomConector: $('inputCustomConector').value,
+    poblacion: $('poblacion').value,
+    lugar: $('lugar').value,
+    anio: $('anio').value,
+    enfoque: $('enfoque').value,
+    tipoDiseno: $('tipoDiseno').value,
+    varsData: varsData
+  };
+  localStorage.setItem('unasam_tituladora_v7', JSON.stringify(data));
+}
+
+function cargarBorrador() {
+  const saved = localStorage.getItem('unasam_tituladora_v7');
+  actualizarModoVariables();
+  if(!saved) return;
+
+  try {
+    const data = JSON.parse(saved);
+    $('tipoEstudio').value = data.tipoEstudio || 'bivariado';
+    $('nivelAlcance').value = data.nivelAlcance || 'correlacional';
+    $('selectConector').value = data.selectConector || 'Y SU RELACIÓN CON';
+    $('inputCustomConector').value = data.inputCustomConector || '';
+    evaluarConectorPersonalizado();
+
+    actualizarModoVariables();
+
+    if(data.varsData && data.varsData.length > 0) {
+      data.varsData.forEach(v => {
+        let inp = $(v.id);
+        if(!inp && v.id.startsWith('vi')) {
+          agregarVariableExtra();
+          inp = $(`vi${extraViCount}`);
+        }
+        if(inp) {
+          inp.value = v.name || '';
+          if($(`concept-${inp.id}`)) $(`concept-${inp.id}`).value = v.concept || '';
+          if($(`oper-${inp.id}`)) $(`oper-${inp.id}`).value = v.oper || '';
+
+          const dCont = $(`dims-container-${inp.id}`);
+          if(dCont && v.dims && v.dims.length > 0) {
+            dCont.innerHTML = ''; dimCount[inp.id] = 0;
+            v.dims.forEach(d => agregarDimension(inp.id, d.dim, d.inds));
+          }
+        }
+      });
+    }
+
+    $('poblacion').value = data.poblacion || '';
+    $('lugar').value = data.lugar || '';
+    $('anio').value = data.anio || '';
+    $('enfoque').value = data.enfoque || 'Cuantitativo';
+    $('tipoDiseno').value = data.tipoDiseno || 'No experimental - Transversal';
+
+    actualizarPrevisualizacionTitulo();
+  } catch(e) {}
+}
+
+function generarYPasarAlPaso4() {
+  const p = $('poblacion').value.trim();
+  const l = $('lugar').value.trim();
+  const a = $('anio').value.trim();
+
+  if(!p || !l || !a) {
+    showToast('Por favor complete la Población, Lugar y Año.');
+    return;
+  }
+
+  const vars = obtenerVariablesData();
+  if(vars.length < 2) {
+    showToast('Ingrese al menos dos variables para el estudio.');
+    return;
+  }
+
+  let varsWithDims = [];
+  for(let v of vars) {
+    let dims = leerDims(v.id);
+    if(dims.length === 0) {
+      showToast(`Debe ingresar al menos una dimensión para: ${v.name}`);
+      return;
+    }
+    varsWithDims.push({...v, dims});
+  }
+
+  // EJECUCIÓN DE SÍNTESIS
+  const nivel = $('nivelAlcance').value;
+  const tipo = $('tipoEstudio').value;
+  const conector = obtenerConectorActual();
+  const enfoque = $('enfoque').value;
+  const diseno = $('tipoDiseno').value;
+
+  const esExplicativo = (nivel === 'explicativo');
+  const esMulti = (tipo === 'multivariado');
+  const loc = `${p}, ${l} - ${a}`;
+
+  // TÍTULO FINAL
+  let titulo = '';
+  if(!esMulti) {
+    const v1 = vars[0].name.toUpperCase();
+    const v2 = vars[1].name.toUpperCase();
+    titulo = `${v1} ${conector} ${v2} EN ${p.toUpperCase()}, ${l.toUpperCase()} - ${a}`;
+  } else {
+    const vInds = vars.filter(v=>v.id.startsWith('vi')).map(v=>v.name.toUpperCase()).join(', ');
+    const vDep = vars.find(v=>v.id==='vd').name.toUpperCase();
+    titulo = `${vInds} ${conector} ${vDep} EN ${p.toUpperCase()}, ${l.toUpperCase()} - ${a}`;
+  }
+
+  $('outTitulo').textContent = titulo;
+  const alcanceTexto = `${capitalizar(nivel)} (${esMulti ? 'Multivariado' : 'Bivariado'})`;
+  $('outBadgeNivel').textContent = alcanceTexto;
+  $('outAlcance').textContent = alcanceTexto;
+  $('outDiseno').textContent = `${diseno} - ${capitalizar(nivel)}`;
+  $('outEnfoque').textContent = enfoque;
+
+  let estadistico = '';
+  let razon = '';
+  if(!esMulti && !esExplicativo) {
+    estadistico = 'Rho de Spearman (Ordinal) / r de Pearson (Intervalo/Razón)';
+    razon = 'Estudio correlacional bivariado para medir la intensidad y dirección de la relación entre variables (Hernández-Sampieri; Vara Horna).';
+  } else if(!esMulti && esExplicativo) {
+    estadistico = 'Regresión Lineal Simple / R² de Nagelkerke';
+    razon = 'Estudio explicativo bivariado para analizar el nivel de influencia o efecto de la variable independiente sobre la dependiente.';
+  } else if(esMulti && !esExplicativo) {
+    estadistico = 'Correlación Múltiple / Correlación Parcial';
+    razon = 'Estudio correlacional multivariado para analizar el grado de asociación conjunta entre múltiples independientes y la variable criterio.';
+  } else {
+    estadistico = 'Regresión Lineal Múltiple / Ecuaciones Estructurales (SEM)';
+    razon = 'Estudio explicativo multivariado para determinar el impacto simultáneo y varianza explicada sobre la variable dependiente.';
+  }
+  $('outEstadistico').textContent = estadistico;
+  $('outRazon').textContent = razon;
+
+  // FORMULACIÓN DE PROBLEMAS, OBJETIVOS E HIPÓTESIS
+  let pg='', og='', hg='', pe=[], oe=[], he=[];
+
+  if(!esMulti) {
+    const v1 = minusculaInicial(vars[0].name);
+    const v2 = minusculaInicial(vars[1].name);
+
+    if(esExplicativo) {
+      pg = `¿En qué medida ${v1} influye en ${v2} en ${loc}?`;
+      og = `Determinar la influencia de ${v1} en ${v2} en ${loc}.`;
+      hg = `${capitalizar(v1)} influye significativamente en ${v2} en ${loc}.`;
+
+      varsWithDims[0].dims.forEach(d => {
+        const dimName = minusculaInicial(d.dim);
+        pe.push(`¿En qué medida la dimensión ${dimName} influye en ${v2} en ${loc}?`);
+        oe.push(`Determinar la influencia de la dimensión ${dimName} en ${v2} en ${loc}.`);
+        he.push(`La dimensión ${dimName} influye significativamente en ${v2} en ${loc}.`);
+      });
+    } else {
+      pg = `¿Qué relación existe entre ${v1} y ${v2} en ${loc}?`;
+      og = `Determinar la relación entre ${v1} y ${v2} en ${loc}.`;
+      hg = `Existe una relación significativa entre ${v1} y ${v2} en ${loc}.`;
+
+      varsWithDims[0].dims.forEach(d => {
+        const dimName = minusculaInicial(d.dim);
+        pe.push(`¿Qué relación existe entre la dimensión ${dimName} y ${v2} en ${loc}?`);
+        oe.push(`Determinar la relación entre la dimensión ${dimName} y ${v2} en ${loc}.`);
+        he.push(`Existe una relación significativa entre la dimensión ${dimName} y ${v2} en ${loc}.`);
+      });
+    }
+  } else {
+    const dep = varsWithDims.find(v => v.id === 'vd');
+    const indepList = varsWithDims.filter(v => v.id.startsWith('vi'));
+    const indepNames = indepList.map(v => minusculaInicial(v.name)).join(', ');
+    const depName = minusculaInicial(dep.name);
+
+    if(esExplicativo) {
+      pg = `¿En qué medida ${indepNames} influyen en ${depName} en ${loc}?`;
+      og = `Determinar la influencia de ${indepNames} en ${depName} en ${loc}.`;
+      hg = `${capitalizar(indepNames)} influyen significativamente en ${depName} en ${loc}.`;
+
+      indepList.forEach(vi => {
+        const viName = minusculaInicial(vi.name);
+        pe.push(`¿En qué medida ${viName} influye en ${depName} en ${loc}?`);
+        oe.push(`Determinar la influencia de ${viName} en ${depName} en ${loc}.`);
+        he.push(`${capitalizar(viName)} influye significativamente en ${depName} en ${loc}.`);
+      });
+    } else {
+      pg = `¿Qué relación existe entre ${indepNames} con ${depName} en ${loc}?`;
+      og = `Determinar la relación entre ${indepNames} con ${depName} en ${loc}.`;
+      hg = `Existe una relación significativa entre ${indepNames} con ${depName} en ${loc}.`;
+
+      indepList.forEach(vi => {
+        const viName = minusculaInicial(vi.name);
+        pe.push(`¿Qué relación existe entre ${viName} y ${depName} en ${loc}?`);
+        oe.push(`Determinar la relación entre ${viName} y ${depName} en ${loc}.`);
+        he.push(`Existe una relación significativa entre ${viName} y ${depName} en ${loc}.`);
+      });
+    }
+  }
+
+  $('outProbGen').textContent = pg;
+  $('outObjGen').textContent = og;
+  $('outHipGen').textContent = hg;
+  agregarLista('outProbEsp', pe);
+  agregarLista('outObjEsp', oe);
+  agregarLista('outHipEsp', he);
+
+  // CONSTRUCCIÓN DEL CUESTIONARIO INDEPENDIENTE
+  let cuestionarioHtml = '';
+  let globalItemNumber = 1;
+
+  varsWithDims.forEach(v => {
+    cuestionarioHtml += `
+      <div class="mb-4">
+        <h6 class="fw-bold p-2 text-white rounded" style="background:#0f172a;">
+          <i class="fa-solid fa-folder-open me-2 text-cyan"></i>VARIABLE: ${esc(v.name.toUpperCase())}
+        </h6>
+    `;
+
+    v.dims.forEach(d => {
+      cuestionarioHtml += `
+        <div class="ms-2 mb-3">
+          <small class="fw-bold text-emerald d-block mb-1">
+            <i class="fa-solid fa-layer-group me-1"></i>Dimensión: ${esc(d.dim)}
+          </small>
+          <table class="questionnaire-table">
+            <thead>
+              <tr>
+                <th style="width:8%">Ítem</th>
+                <th style="width:62%">Afirmación / Reactivo</th>
+                <th style="width:6%">1</th>
+                <th style="width:6%">2</th>
+                <th style="width:6%">3</th>
+                <th style="width:6%">4</th>
+                <th style="width:6%">5</th>
+              </tr>
+            </thead>
+            <tbody>
+      `;
+
+      d.inds.forEach(indName => {
+        const items = generarItemsAuto(v.name, d.dim, indName);
+        items.forEach(itText => {
+          cuestionarioHtml += `
+            <tr>
+              <td class="text-center font-weight-bold">${globalItemNumber++}</td>
+              <td>${esc(itText)}</td>
+              <td class="text-center"></td>
+              <td class="text-center"></td>
+              <td class="text-center"></td>
+              <td class="text-center"></td>
+              <td class="text-center"></td>
+            </tr>
+          `;
+        });
+      });
+
+      cuestionarioHtml += `
+            </tbody>
+          </table>
+        </div>
+      `;
+    });
+
+    cuestionarioHtml += `</div>`;
+  });
+  $('cuestionarioBody').innerHTML = cuestionarioHtml;
+
+  // MATRIZ DE CONSISTENCIA PANORÁMICA LIMPIA Y ESPACIADA
+  let itemCounterMatriz = 1;
+
+  let varsDimsHtml = varsWithDims.map(v => {
+    const dList = v.dims.map(d => `<li class="mb-1">${esc(d.dim)}</li>`).join('');
+    return `<div class="mb-3"><strong class="text-emerald">${esc(v.role)}:</strong><br><span class="fw-bold text-white">${esc(v.name)}</span><ul class="ps-3 mb-0 text-muted mt-1">${dList}</ul></div>`;
+  }).join('');
+
+  let indsMatrizHtml = varsWithDims.map(v => {
+    const iList = v.dims.map(d => {
+      const indsTxt = d.inds.map(indName => {
+        const nStart = itemCounterMatriz;
+        itemCounterMatriz += 2;
+        const nEnd = itemCounterMatriz - 1;
+        return `<li class="mb-1"><strong>${esc(indName)}:</strong> <span class="text-cyan">(Ítems ${nStart} y ${nEnd})</span></li>`;
+      }).join('');
+      return `<div class="mb-2"><span class="text-emerald fw-semibold">${esc(d.dim)}:</span><ul class="ps-3 mb-0 text-muted mt-1">${indsTxt}</ul></div>`;
+    }).join('');
+    return `<div class="mb-3"><strong class="text-white">${esc(v.name)}:</strong>${iList}</div>`;
+  }).join('');
+
+  let metodHtml = `
+    <p class="mb-2"><strong>Enfoque:</strong> ${esc(enfoque)}</p>
+    <p class="mb-2"><strong>Tipo:</strong> Aplicada</p>
+    <p class="mb-2"><strong>Nivel:</strong> ${esc(alcanceTexto)}</p>
+    <p class="mb-2"><strong>Diseño:</strong> ${esc(diseno)}</p>
+    <p class="mb-2"><strong>Población:</strong> ${esc(p)} (${esc(l)})</p>
+    <p class="mb-2"><strong>Técnica:</strong> Encuesta</p>
+    <p class="mb-2"><strong>Instrumento:</strong> Cuestionario Likert (1-5)</p>
+    <p class="mb-0"><strong>Estadístico:</strong> ${esc(estadistico)}</p>
+  `;
+
+  let probMatriz = `<p class="mb-3"><strong class="text-rose">General:</strong><br>${esc(pg)}</p><strong class="text-rose">Específicos:</strong><ol class="ps-3 mb-0 mt-1">${pe.map(x=>`<li class="mb-2">${esc(x)}</li>`).join('')}</ol>`;
+  let objMatriz = `<p class="mb-3"><strong class="text-emerald">General:</strong><br>${esc(og)}</p><strong class="text-emerald">Específicos:</strong><ol class="ps-3 mb-0 mt-1">${oe.map(x=>`<li class="mb-2">${esc(x)}</li>`).join('')}</ol>`;
+  let hipMatriz = `<p class="mb-3"><strong class="text-purple">General:</strong><br>${esc(hg)}</p><strong class="text-purple">Específicas:</strong><ol class="ps-3 mb-0 mt-1">${he.map(x=>`<li class="mb-2">${esc(x)}</li>`).join('')}</ol>`;
+
+  $('outMatrizConsistencia').innerHTML = `
+    <tr>
+      <td colspan="6" class="text-center font-weight-bold py-3" style="background:#0f172a; color:#10b981; font-size:0.95rem;">
+        TÍTULO DEL PROYECTO: ${esc(titulo)}
+      </td>
+    </tr>
+    <tr>
+      <td>${probMatriz}</td>
+      <td>${objMatriz}</td>
+      <td>${hipMatriz}</td>
+      <td>${varsDimsHtml}</td>
+      <td>${indsMatrizHtml}</td>
+      <td>${metodHtml}</td>
+    </tr>
+  `;
+
+  // MATRIZ DE OPERACIONALIZACIÓN DE VARIABLES
+  let operHtml = '';
+  let itemCounterOper = 1;
+
+  varsWithDims.forEach(v => {
+    let conceptDef = v.concept ? esc(v.concept) : '<em class="text-warning">Cita requerida (ej. Según Chiavenato, 2020...)</em>';
+    let operDef = v.oper ? esc(v.oper) : `Se medirá cuantitativamente mediante un cuestionario ordinal en escala Likert.`;
+
+    let dimsListHtml = v.dims.map(x => '• <strong style="color:#10b981;">' + esc(x.dim) + '</strong>').join('<br><br>');
+    let indsListHtml = v.dims.map(d => d.inds.map(ind => '• ' + esc(ind)).join('<br>')).join('<br><br>');
+
+    let totalItemsVar = 0;
+    v.dims.forEach(d => totalItemsVar += d.inds.length * 2);
+
+    const rangeStart = itemCounterOper;
+    itemCounterOper += totalItemsVar;
+    const rangeEnd = itemCounterOper - 1;
+
+    operHtml += `
+      <tr>
+        <td>
+          <strong class="text-white">${esc(v.name)}</strong><br>
+          <span class="badge bg-dark border border-secondary mt-1">${esc(v.role)}</span>
+        </td>
+        <td>${conceptDef}</td>
+        <td>${operDef}</td>
+        <td>${dimsListHtml}</td>
+        <td>${indsListHtml}</td>
+        <td class="text-center">
+          <span class="badge bg-primary text-white fw-bold">Ítems ${rangeStart} al ${rangeEnd}</span><br>
+          <small class="text-muted">(${totalItemsVar} reactivos)</small>
+        </td>
+        <td class="text-center">
+          <span class="badge bg-secondary mb-1">Ordinal</span><br>
+          <small class="text-muted">Likert (1-5)</small>
+        </td>
+      </tr>
+    `;
+  });
+  $('outOperBody').innerHTML = operHtml;
+
+  irAlPaso(4);
+}
+
+function agregarLista(id, items) {
+  $(id).innerHTML = items.map(x => `<li class="mb-2">${esc(x)}</li>`).join('');
+}
+
+function copiarPortapapeles() {
+  const area = $('exportContent');
+  const blob = new Blob([area.innerHTML], { type: 'text/html' });
+  const clipboardItem = new ClipboardItem({ 'text/html': blob, 'text/plain': new Blob([area.innerText], { type: 'text/plain' }) });
+
+  navigator.clipboard.write([clipboardItem]).then(() => {
+    showToast('¡Matriz, Cuestionario y Proyecto copiados al portapapeles!');
+  }).catch(() => {
+    showToast('Utilice el botón "Descargar Word" para guardar el archivo.');
+  });
+}
+
+function descargarWordGarantizado() {
+  const content = $('exportContent').innerHTML;
+
+  const html = `
+  <!DOCTYPE html>
+  <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+  <head>
+  <meta charset="utf-8">
+  <title>Matriz Metodológica UNASAM</title>
+  <style>
+  @page Section1 {
+    size: 29.7cm 21.0cm;
+    mso-page-orientation: landscape;
+    margin: 1.2cm 1.2cm 1.2cm 1.2cm;
+  }
+  div.Section1 { page: Section1; }
+  body { font-family: Arial, sans-serif; font-size: 9.5pt; color: #111; line-height: 1.4; }
+  h4 { color: #065f46; font-size: 13pt; margin-bottom: 6pt; }
+  h5 { color: #0284c7; font-size: 11pt; margin-top: 12pt; margin-bottom: 6pt; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0; table-layout: fixed; word-wrap: break-word; }
+  th { background: #065f46; color: #fff; padding: 7px; border: 1px solid #333; text-align: center; font-size: 9pt; }
+  td { border: 1px solid #333; padding: 6px; vertical-align: top; font-size: 8.5pt; }
+  p, li { margin-bottom: 4px; }
+  ul, ol { margin-top: 2px; padding-left: 14px; }
+  </style>
+  </head>
+  <body>
+  <div class="Section1">
+    <h2 style="text-align:center;color:#065f46;margin-bottom:2px;">UNIVERSIDAD NACIONAL SANTIAGO ANTÚNEZ DE MAYOLO</h2>
+    <p style="text-align:center;font-size:10pt;font-weight:bold;margin-top:0;">ESCUELA PROFESIONAL DE ADMINISTRACIÓN — FAT - FACULTAD DE ADMINISTRACIÓN Y TURISMO</p>
+    <hr>
+    ${content}
+  </div>
+  </body>
+  </html>`;
+
+  const dataUri = 'data:application/msword;charset=utf-8,' + encodeURIComponent('\ufeff' + html);
+  const filename = 'Proyecto_Matriz_Consistencia_UNASAM.doc';
+
+  const downloadLink = document.createElement("a");
+  document.body.appendChild(downloadLink);
+  downloadLink.href = dataUri;
+  downloadLink.download = filename;
+  downloadLink.click();
+  document.body.removeChild(downloadLink);
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  cargarBorrador();
+});
+</script>
+</body>
+</html>
